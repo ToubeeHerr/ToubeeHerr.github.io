@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toubee Herr | Mechanical Engineering Portfolio</title>
+    <meta name="description" content="Mechanical Engineering Portfolio of Toubee Herr, California State University, Fresno. Focused on CAD modeling, mechanical assemblies, robotics, and aerospace hardware development.">
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        aerospace: '#1D4ED8',
+                        canvas: '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle technical blueprint grid for the hero header */
+        .blueprint-grid {
+            background-color: #F8FAFC;
+            background-image: 
+                linear-gradient(to right, rgba(29, 78, 216, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(29, 78, 216, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        /* Subtle technical grid for schematic fallbacks */
+        .schematic-grid {
+            background-color: #F1F5F9;
+            background-image: 
+                linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] font-sans antialiased selection:bg-[#1D4ED8] selection:text-white">
+
+    <!-- =================================================================== -->
+    <!-- TOP NAVIGATION BAR                                                  -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-40 bg-[#F8FAFC]/90 backdrop-blur-md border-b border-[#E2E8F0]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Mark -->
+                <a href="#about" class="flex items-center gap-2.5 group">
+                    <span class="w-8 h-8 rounded-md bg-[#0F172A] text-white flex items-center justify-center font-mono text-xs font-semibold tracking-tighter group-hover:bg-[#1D4ED8] transition-colors">
+                        TH
+                    </span>
+                    <span class="font-semibold tracking-tight text-sm sm:text-base text-[#0F172A]">
+                        TOUBEE HERR
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#about" class="hover:text-[#1D4ED8] transition-colors">About</a>
+                    <a href="#projects" class="hover:text-[#1D4ED8] transition-colors">Projects</a>
+                    <a href="#skills" class="hover:text-[#1D4ED8] transition-colors">Skills</a>
+                    <a href="#contact" class="px-4 py-2 rounded-lg bg-[#0F172A] text-white hover:bg-[#1D4ED8] transition-colors">
+                        Contact
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/60 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-[#E2E8F0] bg-white px-4 py-3 space-y-1">
+            <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">About</a>
+            <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Projects</a>
+            <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Skills</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#1D4ED8] hover:bg-blue-50">Contact</a>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- HERO / PROFILE SECTION                                              -->
+    <!-- =================================================================== -->
+    <section id="about" class="blueprint-grid border-b border-[#E2E8F0] relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+            <div class="max-w-3xl">
+                <!-- Eyebrow Badge -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-white border border-[#E2E8F0] shadow-sm mb-6">
+                    <span class="w-2 h-2 rounded-full bg-[#1D4ED8]"></span>
+                    <span class="font-mono text-xs font-medium tracking-wider text-slate-700 uppercase">
+                        CALIFORNIA STATE UNIVERSITY, FRESNO &bull; MECHANICAL ENGINEERING
+                    </span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#0F172A] mb-6">
+                    Toubee Herr
+                </h1>
+
+                <!-- Bio -->
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-9">
+                    Mechanical engineering student with project experience in SolidWorks CAD modeling, mechanical assemblies, Arduino programming, motor wiring, and sensor-based robotic systems. Interested in applying design and hands-on problem-solving skills to aerospace hardware development.
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#1D4ED8] text-white text-sm font-semibold shadow-sm hover:bg-blue-800 transition-colors">
+                        Explore Projects
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </a>
+                    <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white text-[#0F172A] border border-[#E2E8F0] text-sm font-semibold shadow-sm hover:border-slate-300 hover:bg-slate-50 transition-colors">
+                        Get in Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PROJECTS SECTION                                                    -->
+    <!-- =================================================================== -->
+    <section id="projects" class="py-20 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+                <p class="font-mono text-xs font-semibold tracking-widest text-[#1D4ED8] uppercase mb-2">
+                    // Selected Engineering Work
+                </p>
+                <h2 class="text-3xl font-bold tracking-tight text-[#0F172A]">
+                    Engineering Projects
+                </h2>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div id="filter-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+                <!-- Filter buttons rendered dynamically by JS -->
+            </div>
+        </div>
+
+        <!-- Dynamic Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Project cards rendered dynamically from PROJECTS array -->
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- RELEVANT SKILLS SECTION                                             -->
+    <!-- =================================================================== -->
+    <section id="skills" class="py-20 bg-white border-y border-[#E2E8F0]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <p class="font-mono text-xs font-semibold tracking-widest text-[#1D4ED8] uppercase mb-2">
+                    // Technical Capabilities
+                </p>
+                <h2 class="text-3xl font-bold tracking-tight text-[#0F172A]">
+                    Relevant Skills
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Skill 1 -->
+                <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-start gap-4 hover:border-[#1D4ED8]/40 transition-colors">
+                    <div class="w-10 h-10 rounded-lg bg-blue-50 text-[#1D4ED8] border border-blue-100 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-[#0F172A] text-base">SolidWorks CAD Modeling</h3>
+                        <p class="text-sm text-slate-600 mt-1">3D part design, geometric tolerances, and parametric modeling.</p>
+                    </div>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-start gap-4 hover:border-[#1D4ED8]/40 transition-colors">
+                    <div class="w-10 h-10 rounded-lg bg-blue-50 text-[#1D4ED8] border border-blue-100 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-[#0F172A] text-base">Mechanical Assemblies</h3>
+                        <p class="text-sm text-slate-600 mt-1">Component alignment, mating constraints, and structural integration.</p>
+                    </div>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-start gap-4 hover:border-[#1D4ED8]/40 transition-colors">
+                    <div class="w-10 h-10 rounded-lg bg-blue-50 text-[#1D4ED8] border border-blue-100 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-[#0F172A] text-base">Arduino Programming</h3>
+                        <p class="text-sm text-slate-600 mt-1">Embedded C/C++ logic for autonomous scanning and actuation.</p>
+                    </div>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-start gap-4 hover:border-[#1D4ED8]/40 transition-colors">
+                    <div class="w-10 h-10 rounded-lg bg-blue-50 text-[#1D4ED8] border border-blue-100 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-[#0F172A] text-base">Sensor Integration</h3>
+                        <p class="text-sm text-slate-600 mt-1">Ultrasonic distance sensing, proximity feedback, and calibration.</p>
+                    </div>
+                </div>
+
+                <!-- Skill 5 -->
+                <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-start gap-4 hover:border-[#1D4ED8]/40 transition-colors">
+                    <div class="w-10 h-10 rounded-lg bg-blue-50 text-[#1D4ED8] border border-blue-100 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-[#0F172A] text-base">Motor Wiring</h3>
+                        <p class="text-sm text-slate-600 mt-1">DC motor drivers (L298N), power routing, and hardware debugging.</p>
+                    </div>
+                </div>
+
+                <!-- Skill 6 -->
+                <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-start gap-4 hover:border-[#1D4ED8]/40 transition-colors">
+                    <div class="w-10 h-10 rounded-lg bg-blue-50 text-[#1D4ED8] border border-blue-100 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-[#0F172A] text-base">Team Collaboration</h3>
+                        <p class="text-sm text-slate-600 mt-1">Multi-disciplinary engineering projects, documentation, and testing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CONTACT SECTION                                                     -->
+    <!-- =================================================================== -->
+    <section id="contact" class="py-20 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl bg-[#0F172A] text-white p-8 sm:p-12 shadow-lg relative overflow-hidden">
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div class="max-w-xl">
+                    <p class="font-mono text-xs font-semibold tracking-widest text-blue-400 uppercase mb-2">
+                        // Connect
+                    </p>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">
+                        Open to Internships & Aerospace Hardware Opportunities
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Feel free to reach out regarding mechanical engineering internships, CAD design projects, or collaborative hardware work.
+                    </p>
+                </div>
+
+                <!-- Editable Contact Links: Update href values below with your real links -->
+                <div class="flex flex-wrap gap-3">
+                    <a href="mailto:your.email@example.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#1D4ED8] hover:bg-blue-600 text-white text-sm font-semibold transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        Email Me
+                    </a>
+                    <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-sm font-medium transition-colors">
+                        LinkedIn
+                    </a>
+                    <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-sm font-medium transition-colors">
+                        GitHub
+                    </a>
+                    <a href="Toubee_Herr_Engineering_Portfolio.pdf" download class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white text-[#0F172A] hover:bg-slate-100 text-sm font-semibold transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Download Portfolio PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- FOOTER WITH DISCREET OWNER TOOL                                     -->
+    <!-- =================================================================== -->
+    <footer class="border-t border-[#E2E8F0] bg-white py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p class="text-center sm:text-left">
+                Toubee Herr &bull; Mechanical Engineering Portfolio &bull; Descriptions focus on individual contributions.
+            </p>
+            <button id="open-owner-tool-btn" type="button" class="text-slate-400 hover:text-[#1D4ED8] transition-colors font-mono underline underline-offset-4">
+                Manage Projects (Owner Tool)
+            </button>
+        </div>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- PROJECT DETAIL MODAL                                                -->
+    <!-- =================================================================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-[#0F172A]/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+            <!-- Modal Header -->
+            <div class="sticky top-0 bg-white/95 backdrop-blur border-b border-[#E2E8F0] px-6 py-4 flex items-center justify-between z-10">
+                <div class="flex items-center gap-3">
+                    <span id="modal-number" class="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-blue-50 text-[#1D4ED8] border border-blue-100"></span>
+                    <span id="modal-category" class="text-xs font-medium text-slate-500"></span>
+                </div>
+                <button id="close-project-modal" type="button" aria-label="Close modal" class="p-2 rounded-lg text-slate-400 hover:text-[#0F172A] hover:bg-slate-100 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <div>
+                    <h3 id="modal-title" class="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight"></h3>
+                    <p id="modal-subtitle" class="font-mono text-xs sm:text-sm text-slate-500 mt-1.5"></p>
+                </div>
+
+                <!-- Image or Fallback Schematic -->
+                <div id="modal-media" class="rounded-xl overflow-hidden border border-[#E2E8F0] bg-slate-50"></div>
+
+                <!-- Tags -->
+                <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+
+                <!-- Structured Engineering Details -->
+                <div id="modal-details" class="space-y-5 pt-2 border-t border-[#E2E8F0]"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OWNER PROJECT MANAGER MODAL                                         -->
+    <!-- =================================================================== -->
+    <div id="owner-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-[#0F172A]/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="owner-modal-title">
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto">
+            <!-- Header -->
+            <div class="sticky top-0 bg-white/95 backdrop-blur border-b border-[#E2E8F0] px-6 py-4 flex items-center justify-between z-10">
+                <div>
+                    <h3 id="owner-modal-title" class="text-lg font-bold text-[#0F172A]">Owner Project Manager</h3>
+                    <p class="text-xs text-slate-500">Add or remove projects, then download your updated <code class="font-mono bg-slate-100 px-1 rounded">index.html</code> to upload to GitHub.</p>
+                </div>
+                <button id="close-owner-modal" type="button" aria-label="Close owner tool" class="p-2 rounded-lg text-slate-400 hover:text-[#0F172A] hover:bg-slate-100 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-8">
+                <!-- Export Actions Bar -->
+                <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="text-sm text-slate-700">
+                        <strong class="text-[#0F172A]">Ready to publish to GitHub?</strong> Download the complete file with your changes baked in.
+                    </div>
+                    <div class="flex flex-wrap gap-2.5 shrink-0">
+                        <button id="copy-json-btn" type="button" class="px-4 py-2 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
+                            Copy PROJECTS JSON
+                        </button>
+                        <button id="download-html-btn" type="button" class="px-4 py-2 rounded-lg bg-[#1D4ED8] text-white text-xs font-semibold hover:bg-blue-800 transition-colors shadow-sm">
+                            Download Updated index.html
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Existing Projects List -->
+                <div>
+                    <h4 class="text-sm font-semibold text-[#0F172A] uppercase tracking-wider font-mono mb-3">Current Projects</h4>
+                    <div id="owner-projects-list" class="space-y-2"></div>
+                </div>
+
+                <!-- Add New Project Form -->
+                <form id="add-project-form" class="pt-6 border-t border-[#E2E8F0] space-y-4">
+                    <h4 class="text-sm font-semibold text-[#0F172A] uppercase tracking-wider font-mono">Add New Project</h4>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Project Title *</label>
+                            <input name="title" required placeholder="e.g., Wind Tunnel Airfoil Test Rig" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Course / Date Subtitle *</label>
+                            <input name="subtitle" required placeholder="e.g., ME 135 • Team Project • Fall 2026" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Category *</label>
+                            <select name="category" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]">
+                                <option value="CAD & Design">CAD & Design</option>
+                                <option value="Robotics & Embedded">Robotics & Embedded</option>
+                                <option value="Aerospace & Fluids">Aerospace & Fluids</option>
+                                <option value="Manufacturing & Prototyping">Manufacturing & Prototyping</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Tags (comma-separated) *</label>
+                            <input name="tags" required placeholder="e.g., SolidWorks, FEA, 3D Printing" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Image Path (upload image to your GitHub <code class="font-mono">images/</code> folder)</label>
+                            <input name="image" placeholder="images/my-project.jpg" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Project Objective *</label>
+                        <textarea name="objective" required rows="2" placeholder="What was the goal of this engineering project?" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">My Contributions *</label>
+                        <textarea name="contributions" required rows="2" placeholder="What specific parts, code, wiring, or analysis did you handle?" class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Technical Focus / Approach *</label>
+                            <textarea name="technical" required rows="2" placeholder="Tools, components, or engineering methods used..." class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Lessons Learned (Optional)</label>
+                            <textarea name="lessons" rows="2" placeholder="Key takeaways, debugging insights, or design iterations..." class="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-2">
+                        <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#1D4ED8] transition-colors">
+                            + Add Project to Portfolio
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TOAST NOTIFICATION (Replaces browser alert())                       -->
+    <!-- =================================================================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-[#0F172A] text-white text-sm font-medium shadow-xl border border-slate-700">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PORTFOLIO DATA & APPLICATION LOGIC                                  -->
+    <!-- =================================================================== -->
+    <script>
+        /* =================================================================
+         * EASY PROJECT MANAGEMENT:
+         * To add a new project directly in GitHub, copy one of the objects
+         * inside the PROJECTS array below, paste it at the end, and edit
+         * the text. Or use the "Manage Projects (Owner Tool)" in the footer!
+         * ================================================================= */
+        /* PROJECTS_DATA_START */
+        const PROJECTS = [
+            {
+                id: "01",
+                title: "Quadcopter Drone CAD Design",
+                subtitle: "ME 26 - Engineering Graphics • Team Project • May 2026",
+                category: "CAD & Design",
+                tags: ["SolidWorks", "3D Modeling", "Assembly", "Propulsion Frame"],
+                image: "images/quadcopter-cad.png",
+                schematicType: "quadcopter",
+                objective: "Develop a 3D model and assembly of a quadcopter drone to understand component geometry, mechanical interfaces, and structural and propulsion components.",
+                contributions: "Worked on CAD models for the Spyder Top, Spyder Arm, and motor components as part of the team assembly.",
+                technicalLabel: "Technical Focus",
+                technical: "3D part modeling, assembly integration, component alignment, and understanding how the frame supports motors and other drone components.",
+                lessons: "",
+                note: "Descriptions focus on individual contributions. Physical flight testing of the drone is not claimed."
+            },
+            {
+                id: "02",
+                title: "Autonomous Maze Runner Robot",
+                subtitle: "ME 115 • Team Project • December 2025",
+                category: "Robotics & Embedded",
+                tags: ["Arduino Uno", "Ultrasonic Sensors", "L298N Driver", "DC Motors"],
+                image: "images/maze-runner.jpg",
+                schematicType: "robot",
+                objective: "Build a small robotic vehicle that detects nearby obstacles and responds through programmed motor movement.",
+                contributions: "Helped program proximity-indicator LEDs and scanning/rotation behavior, wired motors, and assisted with component placement.",
+                technicalLabel: "Technical Approach",
+                technical: "Used an Arduino Uno, ultrasonic sensors, DC motors, and an L298N motor driver. Sensor readings informed the vehicle's stop and turning behavior.",
+                lessons: "Sensor placement and power-delivery limitations reinforced the importance of testing, debugging, and integrated mechanical-electrical design.",
+                note: ""
+            }
+        ];
+        /* PROJECTS_DATA_END */
+
+        // Application State
+        let activeCategory = "All";
+
+        // -----------------------------------------------------------------
+        // TECHNICAL SVG FALLBACK SCHEMATICS (Shown if image is not uploaded yet)
+        // -----------------------------------------------------------------
+        function getFallbackSchematic(type, imagePath) {
+            let svgGraphic = "";
+
+            if (type === "quadcopter") {
+                svgGraphic = `
+                    <svg viewBox="0 0 400 220" class="w-full h-full max-h-56 text-[#1D4ED8]" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <!-- Arms -->
+                        <line x1="110" y1="55" x2="290" y2="165" stroke-width="6" stroke="#94A3B8" stroke-linecap="round"/>
+                        <line x1="290" y1="55" x2="110" y2="165" stroke-width="6" stroke="#94A3B8" stroke-linecap="round"/>
+                        <!-- Center Spyder Frame -->
+                        <rect x="165" y="82" width="70" height="56" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+                        <rect x="180" y="94" width="40" height="32" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-dasharray="3 3"/>
+                        <!-- 4 Rotors / Propellers -->
+                        <circle cx="110" cy="55" r="34" stroke-dasharray="4 4" stroke="#1D4ED8" fill="#EFF6FF" fill-opacity="0.4"/>
+                        <circle cx="110" cy="55" r="10" fill="#0F172A" stroke="none"/>
+                        <circle cx="290" cy="55" r="34" stroke-dasharray="4 4" stroke="#1D4ED8" fill="#EFF6FF" fill-opacity="0.4"/>
+                        <circle cx="290" cy="55" r="10" fill="#0F172A" stroke="none"/>
+                        <circle cx="110" cy="165" r="34" stroke-dasharray="4 4" stroke="#1D4ED8" fill="#EFF6FF" fill-opacity="0.4"/>
+                        <circle cx="110" cy="165" r="10" fill="#0F172A" stroke="none"/>
+                        <circle cx="290" cy="165" r="34" stroke-dasharray="4 4" stroke="#1D4ED8" fill="#EFF6FF" fill-opacity="0.4"/>
+                        <circle cx="290" cy="165" r="10" fill="#0F172A" stroke="none"/>
+                        <!-- Dimension lines -->
+                        <line x1="76" y1="204" x2="324" y2="204" stroke="#64748B" stroke-width="1"/>
+                        <text x="200" y="198" text-anchor="middle" fill="#475569" stroke="none" font-family="monospace" font-size="10">CAD ASSEMBLY // SPYDER FRAME</text>
+                    </svg>`;
+            } else if (type === "robot") {
+                svgGraphic = `
+                    <svg viewBox="0 0 400 220" class="w-full h-full max-h-56 text-[#1D4ED8]" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <!-- Ultrasonic Wave Arcs -->
+                        <path d="M160 44 Q200 24 240 44" stroke="#1D4ED8" stroke-dasharray="3 3"/>
+                        <path d="M174 56 Q200 42 226 56" stroke="#1D4ED8" stroke-dasharray="3 3"/>
+                        <!-- Chassis -->
+                        <rect x="135" y="75" width="130" height="100" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+                        <!-- Ultrasonic Sensors -->
+                        <rect x="150" y="64" width="38" height="16" rx="3" fill="#0F172A" stroke="none"/>
+                        <circle cx="161" cy="72" r="4" fill="#93C5FD" stroke="none"/>
+                        <circle cx="177" cy="72" r="4" fill="#93C5FD" stroke="none"/>
+                        <rect x="212" y="64" width="38" height="16" rx="3" fill="#0F172A" stroke="none"/>
+                        <circle cx="223" cy="72" r="4" fill="#93C5FD" stroke="none"/>
+                        <circle cx="239" cy="72" r="4" fill="#93C5FD" stroke="none"/>
+                        <!-- Arduino Board -->
+                        <rect x="155" y="96" width="52" height="44" rx="4" fill="#DBEAFE" stroke="#1D4ED8"/>
+                        <!-- L298N Driver -->
+                        <rect x="216" y="102" width="34" height="32" rx="4" fill="#FEE2E2" stroke="#EF4444"/>
+                        <!-- Wheels -->
+                        <rect x="115" y="100" width="18" height="54" rx="5" fill="#0F172A" stroke="none"/>
+                        <rect x="267" y="100" width="18" height="54" rx="5" fill="#0F172A" stroke="none"/>
+                        <text x="200" y="198" text-anchor="middle" fill="#475569" stroke="none" font-family="monospace" font-size="10">ARDUINO UNO // ULTRASONIC CHASSIS</text>
+                    </svg>`;
+            } else {
+                svgGraphic = `
+                    <svg viewBox="0 0 400 220" class="w-full h-full max-h-56 text-[#1D4ED8]" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="200" cy="105" r="48" stroke="#1D4ED8" stroke-width="2" fill="#EFF6FF"/>
+                        <circle cx="200" cy="105" r="24" stroke="#1D4ED8" stroke-dasharray="4 4"/>
+                        <line x1="120" y1="105" x2="280" y2="105" stroke="#94A3B8" stroke-dasharray="4 4"/>
+                        <line x1="200" y1="35" x2="200" y2="175" stroke="#94A3B8" stroke-dasharray="4 4"/>
+                        <text x="200" y="198" text-anchor="middle" fill="#475569" stroke="none" font-family="monospace" font-size="10">ENGINEERING SCHEMATIC // PLACEHOLDER</text>
+                    </svg>`;
+            }
+
+            const badgeText = imagePath ? `Add image: ${imagePath}` : `Add image path in Owner Tool`;
+            return `
+                <div class="schematic-grid w-full h-56 sm:h-64 flex flex-col items-center justify-center relative p-4">
+                    ${svgGraphic}
+                    <span class="absolute bottom-3 right-3 font-mono text-[11px] px-2.5 py-1 rounded bg-white/90 border border-[#E2E8F0] text-slate-600 shadow-sm">
+                        ${escapeHtml(badgeText)}
+                    </span>
+                </div>
+            `;
+        }
+
+        // Utility to prevent HTML injection in dynamic fields
+        function escapeHtml(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Toast notification helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            const toastMsg = document.getElementById("toast-message");
+            toastMsg.textContent = message;
+            toast.classList.remove("hidden");
+            toast.classList.add("flex");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("hidden");
+                toast.classList.remove("flex");
+            }, 3200);
+        }
+
+        // -----------------------------------------------------------------
+        // RENDER FILTER TABS & PROJECT CARDS
+        // -----------------------------------------------------------------
+        function renderFilters() {
+            const container = document.getElementById("filter-tabs");
+            const categories = ["All", "CAD & Design", "Robotics & Embedded"];
+            PROJECTS.forEach(p => {
+                if (p.category && !categories.includes(p.category)) {
+                    categories.push(p.category);
+                }
+            });
+
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === activeCategory;
+                const classes = isActive
+                    ? "bg-[#0F172A] text-white border-[#0F172A]"
+                    : "bg-white text-slate-600 border-[#E2E8F0] hover:border-slate-300 hover:text-[#0F172A]";
+                return `
+                    <button type="button" data-category="${escapeHtml(cat)}"
+                        class="filter-btn px-4 py-2 rounded-lg border text-xs sm:text-sm font-medium transition-colors ${classes}">
+                        ${escapeHtml(cat)}
+                    </button>
+                `;
+            }).join("");
+
+            container.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    activeCategory = btn.getAttribute("data-category");
+                    renderFilters();
+                    renderProjects();
+                });
+            });
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById("projects-grid");
+            const filtered = activeCategory === "All"
+                ? PROJECTS
+                : PROJECTS.filter(p => p.category === activeCategory);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-[#E2E8F0]">
+                        <p class="text-slate-500 text-sm">No projects in this category yet.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((project, idx) => {
+                const displayNum = project.id || String(idx + 1).padStart(2, "0");
+                const tagsHtml = (project.tags || []).map(tag => `
+                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+                        ${escapeHtml(tag)}
+                    </span>
+                `).join("");
+
+                return `
+                    <article data-project-index="${PROJECTS.indexOf(project)}"
+                        class="project-card group bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden shadow-sm hover:shadow-md hover:border-[#1D4ED8]/50 transition-all cursor-pointer flex flex-col">
+                        
+                        <!-- Media Wrapper -->
+                        <div class="relative border-b border-[#E2E8F0] overflow-hidden bg-slate-50 media-container" data-type="${escapeHtml(project.schematicType || 'generic')}" data-path="${escapeHtml(project.image || '')}">
+                            ${project.image ? `
+                                <img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)}"
+                                    class="w-full h-56 sm:h-64 object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                                    onerror="handleImageError(this)">
+                            ` : getFallbackSchematic(project.schematicType, project.image)}
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="font-mono text-xs font-semibold text-[#1D4ED8]">
+                                    ${escapeHtml(displayNum)} /
+                                </span>
+                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1D4ED8] border border-blue-100">
+                                    ${escapeHtml(project.category)}
+                                </span>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-[#0F172A] group-hover:text-[#1D4ED8] transition-colors">
+                                ${escapeHtml(project.title)}
+                            </h3>
+                            <p class="font-mono text-xs text-slate-500 mt-1 mb-4">
+                                ${escapeHtml(project.subtitle)}
+                            </p>
+
+                            <p class="text-sm text-slate-600 leading-relaxed mb-5 line-clamp-3 flex-1">
+                                ${escapeHtml(project.objective)}
+                            </p>
+
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                ${tagsHtml}
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#1D4ED8]">
+                                <span>View Engineering Details</span>
+                                <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            // Attach click listeners to open detail modal
+            grid.querySelectorAll(".project-card").forEach(card => {
+                card.addEventListener("click", () => {
+                    const index = parseInt(card.getAttribute("data-project-index"), 10);
+                    openProjectModal(PROJECTS[index], index);
+                });
+            });
+        }
+
+        // Graceful image fallback handler
+        window.handleImageError = function(imgEl) {
+            const container = imgEl.closest(".media-container");
+            if (!container) return;
+            const type = container.getAttribute("data-type");
+            const path = container.getAttribute("data-path");
+            container.innerHTML = getFallbackSchematic(type, path);
+        };
+
+        // -----------------------------------------------------------------
+        // PROJECT DETAIL MODAL
+        // -----------------------------------------------------------------
+        function openProjectModal(project, index) {
+            if (!project) return;
+            const modal = document.getElementById("project-modal");
+            const displayNum = project.id || String(index + 1).padStart(2, "0");
+
+            document.getElementById("modal-number").textContent = `${displayNum} /`;
+            document.getElementById("modal-category").textContent = project.category || "";
+            document.getElementById("modal-title").textContent = project.title || "";
+            document.getElementById("modal-subtitle").textContent = project.subtitle || "";
+
+            // Media
+            const mediaEl = document.getElementById("modal-media");
+            mediaEl.className = "rounded-xl overflow-hidden border border-[#E2E8F0] bg-slate-50 media-container";
+            mediaEl.setAttribute("data-type", project.schematicType || "generic");
+            mediaEl.setAttribute("data-path", project.image || "");
+            mediaEl.innerHTML = project.image
+                ? `<img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)}" class="w-full max-h-96 object-cover" onerror="handleImageError(this)">`
+                : getFallbackSchematic(project.schematicType, project.image);
+
+            // Tags
+            document.getElementById("modal-tags").innerHTML = (project.tags || []).map(tag => `
+                <span class="font-mono text-xs px-3 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+                    ${escapeHtml(tag)}
+                </span>
+            `).join("");
+
+            // Details
+            const sections = [
+                { label: "Project Objective", text: project.objective },
+                { label: "My Contributions", text: project.contributions },
+                { label: project.technicalLabel || "Technical Focus", text: project.technical },
+                { label: "Lessons Learned", text: project.lessons }
+            ].filter(s => s.text && s.text.trim() !== "");
+
+            let detailsHtml = sections.map(s => `
+                <div>
+                    <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#1D4ED8] mb-1.5">
+                        ${escapeHtml(s.label)}
+                    </h4>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                        ${escapeHtml(s.text)}
+                    </p>
+                </div>
+            `).join("");
+
+            if (project.note) {
+                detailsHtml += `
+                    <div class="p-3.5 rounded-lg bg-slate-50 border border-[#E2E8F0] text-xs text-slate-500 italic">
+                        Note: ${escapeHtml(project.note)}
+                    </div>
+                `;
+            }
+
+            document.getElementById("modal-details").innerHTML = detailsHtml;
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.classList.add("overflow-hidden");
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById("project-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.classList.remove("overflow-hidden");
+        }
+
+        // -----------------------------------------------------------------
+        // OWNER PROJECT MANAGER MODAL
+        // -----------------------------------------------------------------
+        function renderOwnerProjectsList() {
+            const list = document.getElementById("owner-projects-list");
+            if (PROJECTS.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-500">No projects currently listed.</p>`;
+                return;
+            }
+
+            list.innerHTML = PROJECTS.map((p, idx) => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-lg bg-slate-50 border border-[#E2E8F0]">
+                    <div class="min-w-0">
+                        <p class="text-sm font-semibold text-[#0F172A] truncate">
+                            <span class="font-mono text-[#1D4ED8] mr-1">${escapeHtml(p.id || String(idx + 1).padStart(2, "0"))} /</span>
+                            ${escapeHtml(p.title)}
+                        </p>
+                        <p class="text-xs text-slate-500 truncate">${escapeHtml(p.subtitle)}</p>
+                    </div>
+                    <button type="button" data-delete-idx="${idx}" class="delete-project-btn shrink-0 px-3 py-1.5 rounded-md text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 transition-colors">
+                        Delete
+                    </button>
+                </div>
+            `).join("");
+
+            list.querySelectorAll(".delete-project-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const idx = parseInt(btn.getAttribute("data-delete-idx"), 10);
+                    PROJECTS.splice(idx, 1);
+                    // Re-number IDs cleanly
+                    PROJECTS.forEach((proj, i) => proj.id = String(i + 1).padStart(2, "0"));
+                    renderFilters();
+                    renderProjects();
+                    renderOwnerProjectsList();
+                    showToast("Project removed. Click 'Download Updated index.html' to save.");
+                });
+            });
+        }
+
+        function openOwnerModal() {
+            renderOwnerProjectsList();
+            const modal = document.getElementById("owner-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.classList.add("overflow-hidden");
+        }
+
+        function closeOwnerModal() {
+            const modal = document.getElementById("owner-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.classList.remove("overflow-hidden");
+        }
+
+        // Generate & Download a clean updated index.html with the new PROJECTS array baked in
+        function downloadUpdatedHtml() {
+            // Temporarily close modals so the exported HTML starts in a clean closed state
+            closeOwnerModal();
+            closeProjectModal();
+
+            const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const serializedProjects = `/* PROJECTS_DATA_START */\n        const PROJECTS = ${JSON.stringify(PROJECTS, null, 12)};\n        /* PROJECTS_DATA_END */`;
+            
+            const updatedHtml = rawHtml.replace(
+                /\/\* PROJECTS_DATA_START \*\/[\s\S]*?\/\* PROJECTS_DATA_END \*\//,
+                serializedProjects
+            );
+
+            const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "index.html";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast("Downloaded updated index.html! Upload it to your GitHub repo.");
+        }
+
+        // Copy PROJECTS JSON to clipboard using execCommand fallback
+        function copyProjectsJson() {
+            const jsonText = JSON.stringify(PROJECTS, null, 4);
+            const textarea = document.createElement("textarea");
+            textarea.value = jsonText;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                showToast("Copied PROJECTS JSON to clipboard!");
+            } catch (err) {
+                showToast("Unable to copy automatically. Try Download index.html instead.");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // -----------------------------------------------------------------
+        // INITIALIZATION & EVENT LISTENERS
+        // -----------------------------------------------------------------
+        document.addEventListener("DOMContentLoaded", () => {
+            renderFilters();
+            renderProjects();
+
+            // Mobile menu toggle
+            const mobileBtn = document.getElementById("mobile-menu-btn");
+            const mobileMenu = document.getElementById("mobile-menu");
+            mobileBtn.addEventListener("click", () => {
+                mobileMenu.classList.toggle("hidden");
+            });
+            document.querySelectorAll(".mobile-nav-link").forEach(link => {
+                link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+            });
+
+            // Project Modal close triggers
+            document.getElementById("close-project-modal").addEventListener("click", closeProjectModal);
+            document.getElementById("project-modal").addEventListener("click", (e) => {
+                if (e.target.id === "project-modal") closeProjectModal();
+            });
+
+            // Owner Modal triggers
+            document.getElementById("open-owner-tool-btn").addEventListener("click", openOwnerModal);
+            document.getElementById("close-owner-modal").addEventListener("click", closeOwnerModal);
+            document.getElementById("owner-modal").addEventListener("click", (e) => {
+                if (e.target.id === "owner-modal") closeOwnerModal();
+            });
+
+            // Export buttons
+            document.getElementById("download-html-btn").addEventListener("click", downloadUpdatedHtml);
+            document.getElementById("copy-json-btn").addEventListener("click", copyProjectsJson);
+
+            // Add Project Form submission
+            document.getElementById("add-project-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                const nextNum = String(PROJECTS.length + 1).padStart(2, "0");
+                const rawTags = formData.get("tags") || "";
+                const tagsArray = rawTags.split(",").map(t => t.trim()).filter(Boolean);
+                const category = formData.get("category");
+
+                const newProject = {
+                    id: nextNum,
+                    title: formData.get("title").trim(),
+                    subtitle: formData.get("subtitle").trim(),
+                    category: category,
+                    tags: tagsArray,
+                    image: (formData.get("image") || "").trim(),
+                    schematicType: category === "CAD & Design" ? "quadcopter" : (category === "Robotics & Embedded" ? "robot" : "generic"),
+                    objective: formData.get("objective").trim(),
+                    contributions: formData.get("contributions").trim(),
+                    technicalLabel: "Technical Focus",
+                    technical: formData.get("technical").trim(),
+                    lessons: (formData.get("lessons") || "").trim(),
+                    note: ""
+                };
+
+                PROJECTS.push(newProject);
+                activeCategory = "All";
+                renderFilters();
+                renderProjects();
+                renderOwnerProjectsList();
+                e.target.reset();
+                showToast("Project added! Click 'Download Updated index.html' to save.");
+            });
+
+            // Escape key closes open modals
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    closeProjectModal();
+                    closeOwnerModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
